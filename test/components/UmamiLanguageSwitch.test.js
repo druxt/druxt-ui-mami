@@ -107,12 +107,11 @@ describe('UmamiLanguageSwitch', () => {
     )
 
     test('draws the flag as an image when asked, for a browser with no flag emoji', () => {
-      const image = mount(UmamiLanguageSwitch, {
+      const wrapper = mount(UmamiLanguageSwitch, {
         propsData: { languages: flagged },
       })
-        .findAll('a')
-        .at(1)
-        .find('img.lang-flag')
+      expectThemed(wrapper, ['lang-flag', 'lang-flag--image'], 'img.lang-flag')
+      const image = wrapper.findAll('a').at(1).find('img.lang-flag')
       expect(image.attributes()).toMatchObject({
         alt: '',
         width: '18',
