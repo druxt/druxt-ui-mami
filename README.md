@@ -87,7 +87,7 @@ default slot. A link target (`to`) is a route string or object.
 - `UmamiStickyHeader`: the box the masthead sticks in. `#default`.
 - `UmamiMasthead`: the drawer toggle, brand, main menu and language links. Props `drawer` (the drawer's id, `menu`), `menuLabel`, `languageLabel`, `languages`. Slots `#brand`, `#menu`.
 - `UmamiBrand`: the type wordmark and tagline, linked home. Props `name`, `tagline`, `to`.
-- `UmamiLanguageSwitch`: a link to each language's version of the page. Props `languages` (`{ code, to, active, label }` each), `label`, `variant` (`masthead` or `drawer`). Emits `navigate`.
+- `UmamiLanguageSwitch`: a link to each language's version of the page. Props `languages` (`{ code, to, active, label, flag }` each), `label`, `variant` (`masthead` or `drawer`). Emits `navigate`. A `flag` is `{ region, emoji, svg }`. The switch puts the emoji before the label. With `svg` it draws the country's flag as an image in its place, for Windows, whose emoji font spells a flag as two letters. The package includes images for AR, AU, CA, CL, CO, ES, GB, IE, MX, NZ, PE and US. Which country's flag stands beside a language is the site's to decide.
 - `UmamiMobileDrawer`: the phone menu, a drawer from the left that holds the page still while open. Props `id`, `name`, `tagline`, `to`, `label` (the drawer's accessible name), `closeLabel`, `languages`, `creditLabel`, `creditHref`, `creditText`, `path` (the current path, which resets the saved scroll). Slots `#menu` (gets `hide`), `#credit-icon`.
 - `UmamiBand`: a full-width band of the page. Props `ground` (`paper` or `warm`), `modifiers` (`head`, `flush`, `footer`), `contained`. `#default`.
 - `UmamiSplit`: two columns from md, two thirds and one third. Slots `#main`, `#aside`.
@@ -196,4 +196,6 @@ before it needs a changeset, and the publish job comes with that release.
 
 ## License
 
-MIT, as the Umami demo it comes from.
+MIT, as the Umami demo it comes from. The flags in `flags/` are from
+[country-flag-icons](https://gitlab.com/catamphetamine/country-flag-icons),
+also MIT, with its notice in `flags/LICENSE.txt`.

@@ -70,6 +70,86 @@ describe('UmamiLanguageSwitch', () => {
     expect(buttons.at(1).classes()).toEqual(['drawer__lang-btn'])
   })
 
+  test('marks each link with its language, and the active one as current', () => {
+    const links = mount(UmamiLanguageSwitch, {
+      propsData: { languages },
+    }).findAll('a')
+    expect(links.at(0).attributes()).toMatchObject({
+      hreflang: 'en',
+      lang: 'en',
+      'aria-current': 'true',
+    })
+    expect(links.at(1).attributes()).toMatchObject({
+      hreflang: 'es',
+      lang: 'es',
+    })
+    expect(links.at(1).attributes('aria-current')).toBeUndefined()
+  })
+
+  describe('flags', () => {
+    const flagged = [
+      { ...languages[0], flag: { region: 'AU', emoji: '🇦🇺' } },
+      { ...languages[1], flag: { region: 'MX', emoji: '🇲🇽', svg: true } },
+    ]
+
+    test.each(['masthead', 'drawer'])(
+      'shows each %s link’s flag before its label, hidden from screen readers',
+      (variant) => {
+        const links = mount(UmamiLanguageSwitch, {
+          propsData: { languages: flagged, variant },
+        }).findAll('a')
+        const emoji = links.at(0).find('.lang-flag')
+        expect(emoji.text()).toBe('🇦🇺')
+        expect(emoji.attributes('aria-hidden')).toBe('true')
+        expect(links.at(0).element.lastChild.textContent.trim()).toBe('EN')
+        expect(links.at(0).attributes('data-region')).toBe('AU')
+      }
+    )
+
+    test('draws the flag as an image when asked, for a browser with no flag emoji', () => {
+      const image = mount(UmamiLanguageSwitch, {
+        propsData: { languages: flagged },
+      })
+        .findAll('a')
+        .at(1)
+        .find('img.lang-flag')
+      expect(image.attributes()).toMatchObject({
+        alt: '',
+        width: '18',
+        height: '12',
+        src: 'MX.svg',
+      })
+    })
+
+    test('falls back to the emoji when no image ships for the country', () => {
+      const link = mount(UmamiLanguageSwitch, {
+        propsData: {
+          languages: [
+            { ...languages[1], flag: { region: 'FR', emoji: '🇫🇷', svg: true } },
+          ],
+        },
+      }).find('a')
+      expect(link.find('img').exists()).toBe(false)
+      expect(link.find('.lang-flag').text()).toBe('🇫🇷')
+    })
+
+    test('shows no flag for a language without one', () => {
+      const wrapper = mount(UmamiLanguageSwitch, { propsData: { languages } })
+      expect(wrapper.find('.lang-flag').exists()).toBe(false)
+    })
+
+    test.each(['masthead', 'drawer'])(
+      'is accessible with flags as the %s variant',
+      async (variant) => {
+        await expectAccessible(
+          mount(UmamiLanguageSwitch, {
+            propsData: { languages: flagged, variant },
+          })
+        )
+      }
+    )
+  })
+
   test('carries the classes the theme styles', () => {
     const wrapper = mount(UmamiLanguageSwitch, { propsData: { languages } })
     expectThemed(wrapper, ['masthead__lang'])
