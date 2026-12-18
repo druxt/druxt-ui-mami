@@ -84,6 +84,9 @@ html {
 body {
   background: $paper;
   color: $ink;
+  // Bootstrap's stylesheet sets its own font on body, which the html rule
+  // above would only reach by inheritance.
+  font-family: $sans;
   line-height: 1.6;
   // A full-bleed band that overshoots by a pixel must not make the whole page
   // drag sideways on a phone. clip, not hidden, so sticky headers still work.

@@ -50,6 +50,10 @@ describe('the theme', () => {
     expect(rule('.drawer__lang-btn')).toContain('gap:.35rem')
   })
 
+  test("sets the body in the theme's sans, over Bootstrap's own body font", () => {
+    expect(rule('body')).toContain('font-family:"Archivo"')
+  })
+
   test('takes the flush band padding from --umami-flush-band-padding', () => {
     expect(rule('.band.band--flush')).toContain(
       'padding-top:var(--umami-flush-band-padding, 0)'
