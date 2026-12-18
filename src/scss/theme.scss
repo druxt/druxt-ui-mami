@@ -84,6 +84,9 @@ html {
 body {
   background: $paper;
   color: $ink;
+  // Bootstrap's stylesheet sets its own font on body, which the html rule
+  // above would only reach by inheritance.
+  font-family: $sans;
   line-height: 1.6;
   // A full-bleed band that overshoots by a pixel must not make the whole page
   // drag sideways on a phone. clip, not hidden, so sticky headers still work.
@@ -1922,8 +1925,8 @@ html.druxt-inspector {
       order: 4;
     }
 
-    .masthead__menu,
-    .masthead__lang {
+    // The language switch stays: changing language shouldn't need the menu.
+    .masthead__menu {
       display: none;
     }
   }
@@ -1972,6 +1975,7 @@ html.druxt-inspector {
       min-height: $tap;
       align-items: center;
       display: flex;
+      gap: 0.35rem;
 
       &.is-active {
         color: $ink;
@@ -2253,6 +2257,7 @@ html.druxt-inspector {
     color: $ink-ghost;
     display: flex;
     flex: 1;
+    gap: 0.35rem;
     font-size: 0.8rem;
     font-weight: 600;
     justify-content: center;
@@ -6967,4 +6972,19 @@ $go-kinds: (
   display: block;
   width: 100%;
   object-fit: cover;
+}
+
+// ── Language flags ───────────────────────────────────────────────────────────
+// The flag before a language's label in UmamiLanguageSwitch: an emoji, or an
+// image where the browser's font draws a flag emoji as two letters.
+
+.lang-flag {
+  font-size: 1rem;
+  letter-spacing: 0;
+  line-height: 1;
+
+  &--image {
+    border-radius: 2px;
+    box-shadow: 0 0 0 1px rgb(0 0 0 / 12%);
+  }
 }

@@ -23,11 +23,12 @@ module.exports = {
       lines: 100,
     },
   },
-  moduleFileExtensions: ['js', 'json', 'vue'],
+  moduleFileExtensions: ['js', 'json', 'vue', 'svg'],
   setupFilesAfterEnv: ['<rootDir>/test/setup.js'],
   testEnvironment: 'jsdom',
   transform: {
     '^.+\\.js$': 'babel-jest',
     '^.+\\.vue$': '@vue/vue2-jest',
+    '^.+\\.svg$': '<rootDir>/test/file-transform.js',
   },
 }
