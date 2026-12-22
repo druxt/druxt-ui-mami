@@ -34,6 +34,14 @@ describe('UmamiNote', () => {
     expect(wrapper.classes()).toContain('druxt-note--code')
   })
 
+  test("gives the sample's <pre> the <code> as its only child", () => {
+    // Whitespace in a <pre> is kept. Around a template comment it compiles
+    // to two text nodes, which the server writes as one, so the page fails
+    // to hydrate and is rendered again in the browser.
+    const pre = mount(UmamiNote, { propsData: props }).find('pre').element
+    expect([...pre.childNodes].map((node) => node.nodeName)).toEqual(['CODE'])
+  })
+
   test('links within the site with `to`', () => {
     const link = mount(UmamiNote, {
       propsData: { ...props, to: '/guide', href: 'https://druxtjs.org' },

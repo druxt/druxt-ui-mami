@@ -28,10 +28,10 @@
 
     <div v-if="code" class="druxt-note__sample d-flex">
       <!-- One child, so the block can centre the sample without laying its
-           spans out one per line. -->
-      <pre class="druxt-code druxt-code--fill mb-0">
-        <!-- eslint-disable-next-line vue/no-v-html -->
-        <code v-html="code" /></pre>
+           spans out one per line. Nothing else goes inside the <pre>, where
+           whitespace is kept and would stop the page hydrating. -->
+      <!-- eslint-disable-next-line vue/no-v-html -->
+      <pre class="druxt-code druxt-code--fill mb-0"><code v-html="code" /></pre>
     </div>
   </div>
 </template>
